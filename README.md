@@ -2,13 +2,13 @@
 
 A reading collection on **on-policy distillation (OPD)** for language models and agents, covering general OPD, agent training, efficiency, latent context, and on-policy self-distillation.
 
-**49 papers**, each with an English TL;DR explaining the problem and core insight. Every entry links to its arXiv or OpenReview page and an archived PDF; available LaTeX sources and original source archives are included.
+**50 papers**, each with an English TL;DR explaining the problem and core insight. Every entry links to its arXiv or OpenReview page and an archived PDF; available LaTeX sources and original source archives are included.
 
 ## Contents
 
 | Category | Focus | Papers |
 | --- | --- | ---: |
-| [OPD](#opd) | General methods, optimization, supervision reliability, teacher selection, and analysis. | 23 |
+| [OPD](#opd) | General methods, optimization, supervision reliability, teacher selection, and analysis. | 24 |
 | [Agent OPD](#agent-opd) | Distillation for multi-turn interaction, tool use, trajectory correction, and agent credit assignment. | 13 |
 | [Efficient OPD](#efficient-opd) | Data efficiency, example selection, prefix training, and compute allocation. | 6 |
 | [LatentOPD](#latentopd) | Learned latent privileged context for on-policy self-distillation. | 1 |
@@ -55,6 +55,12 @@ General methods, optimization, supervision reliability, teacher selection, and a
 [arXiv: 2610.05974v1](https://arxiv.org/abs/2610.05974v1) · [PDF](papers/opd/2610.05974v1/paper.pdf) · [LaTeX source](papers/opd/2610.05974v1/source)
 
 **TL;DR:** RL improvements in a teacher do not transfer uniformly to smaller students. TS-OPD stratifies problems by joint teacher–student success, uses gated forward KL for knowledge acquisition and gated reverse KL for consolidation, and adds an entropy brake. The insight is to match supervision to the student’s learning need; gains in average correctness need not translate uniformly to pass@K.
+
+### Rethinking Self-Distillation for Multi-Teacher Capability Merging
+
+[arXiv: 2610.04272v1](https://arxiv.org/abs/2610.04272v1) · [PDF](https://arxiv.org/pdf/2610.04272v1)
+
+**TL;DR:** Merging same-base RL expert teachers with multi-teacher on-policy distillation (MOPD) uses 14.8–23.1× SFT's training GPU-hours, yet across two multi-teacher setups (MIA and Agent³), four models, and eleven benchmarks, controlled SFT, Soft-KD, hybrid teacher-prefix Offline-MOPD, and MOPD achieve nearly identical accuracy once trained on rejection-sampled trajectories with independently tuned hyperparameters. Revisiting four published SFT-vs-OPD comparisons shrinks reported on-policy gains, while training-free weight merging recovers expert capabilities in minutes of CPU time before degrading at smaller scales and higher task interference.
 
 ### Gains and Collapse in On-Policy Distillation: A Reinforcement Learning Perspective
 
